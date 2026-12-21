@@ -34,7 +34,7 @@ export interface CPUResult {
 /** Solve a scene (rgba per pixel, row-major) of size N on the CPU. */
 export function solveCPU(scene: ArrayLike<number>, N: number, options: SolveOptions = {}, extra: { energy?: boolean } = {}): CPUResult {
   assertSize(N);
-  if (scene.length < 4 * N * N) throw new RangeError(`rhrc: scene must hold ${4 * N * N} floats`);
+  if (scene.length < 4 * N * N) throw new RangeError(`rhrc-ts: scene must hold ${4 * N * N} floats`);
   const tent = options.tent ?? false;
   const chords = options.chords ?? DEFAULT_CHORDS;
   const outside = prepareOutside(N, options.outside, options.ambient, chords);

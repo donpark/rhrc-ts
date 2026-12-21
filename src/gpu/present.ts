@@ -51,9 +51,9 @@ export class Presenter {
     this.device = device;
     this.context = context;
     this.format = format;
-    const module = device.createShaderModule({ label: 'rhrc present', code: shader(!format.endsWith('-srgb')) });
+    const module = device.createShaderModule({ label: 'rhrc-ts present', code: shader(!format.endsWith('-srgb')) });
     this.#pipeline = device.createRenderPipeline({
-      label: 'rhrc present',
+      label: 'rhrc-ts present',
       layout: 'auto',
       vertex: { module, entryPoint: 'vs' },
       fragment: { module, entryPoint: 'fs', targets: [{ format }] },
@@ -91,7 +91,7 @@ export class Presenter {
     new Float32Array(data, 8, 2).set([target.width, target.height]);
     this.device.queue.writeBuffer(this.#uniform, 0, data);
     const own = !encoder;
-    const enc = encoder ?? this.device.createCommandEncoder({ label: 'rhrc present' });
+    const enc = encoder ?? this.device.createCommandEncoder({ label: 'rhrc-ts present' });
     const pass = enc.beginRenderPass({ colorAttachments: [{ view: target.createView(), loadOp: 'clear', storeOp: 'store', clearValue: [0, 0, 0, 1] }] });
     pass.setPipeline(this.#pipeline);
     pass.setBindGroup(0, this.#bindGroup(texture, options.filter ?? 'nearest'));

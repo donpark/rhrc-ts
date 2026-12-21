@@ -178,7 +178,7 @@ export class RHRC {
     this.#ambient = toRGB(options.ambient);
     this.#outside = options.outside ?? {};
     this.#chords = options.chords ?? DEFAULT_CHORDS;
-    const label = options.label ?? 'rhrc';
+    const label = options.label ?? 'rhrc-ts';
 
     const split = (this.#split = options.fuseOrientations ?? bothOrientations(N, this.precision));
     const largest = Math.max(...bufferSizes(N, this.precision, split));
@@ -186,7 +186,7 @@ export class RHRC {
     const limits = device.limits;
     if (needs.maxStorageBufferBindingSize > limits.maxStorageBufferBindingSize || needs.maxBufferSize > limits.maxBufferSize)
       throw new RangeError(
-        `rhrc: size ${N} (${this.precision}) needs buffers of ${needs.maxBufferSize} bytes; the device allows ` +
+        `rhrc-ts: size ${N} (${this.precision}) needs buffers of ${needs.maxBufferSize} bytes; the device allows ` +
           `${Math.min(limits.maxStorageBufferBindingSize, limits.maxBufferSize)}. Request RHRC.requiredLimits(${N}) ` +
           `in requestDevice({ requiredLimits }), use precision 'f16', or a smaller size.`,
       );
@@ -365,7 +365,7 @@ export class RHRC {
 
   #sources!: Record<Kind, string>;
   #layouts!: Record<Kind, GPUBindGroupLayout>;
-  #label = 'rhrc';
+  #label = 'rhrc-ts';
   #kinds: Kind[] = [];
   #ready = false;
 
@@ -388,8 +388,8 @@ export class RHRC {
 
   #checkScene(texture: GPUTexture) {
     if (texture.width !== this.size || texture.height !== this.size)
-      throw new RangeError(`rhrc: the scene texture must be ${this.size}×${this.size}, got ${texture.width}×${texture.height}`);
-    if (!(texture.usage & GPUTextureUsage.TEXTURE_BINDING)) throw new TypeError('rhrc: the scene texture needs TEXTURE_BINDING usage');
+      throw new RangeError(`rhrc-ts: the scene texture must be ${this.size}×${this.size}, got ${texture.width}×${texture.height}`);
+    if (!(texture.usage & GPUTextureUsage.TEXTURE_BINDING)) throw new TypeError('rhrc-ts: the scene texture needs TEXTURE_BINDING usage');
   }
 
   #writeSettings() {
@@ -485,8 +485,8 @@ export class RHRC {
   setScene(scene: Scene | Float32Array, region?: Rect | null): void {
     const N = this.size;
     const data = scene instanceof Float32Array ? scene : scene.data;
-    if (data.length !== 4 * N * N) throw new RangeError(`rhrc: scene data must hold ${4 * N * N} floats`);
-    if (this.#scene !== this.#ownScene) throw new Error('rhrc: the solver reads an external scene texture; write to it instead');
+    if (data.length !== 4 * N * N) throw new RangeError(`rhrc-ts: scene data must hold ${4 * N * N} floats`);
+    if (this.#scene !== this.#ownScene) throw new Error('rhrc-ts: the solver reads an external scene texture; write to it instead');
     const whole: Rect = { x0: 0, y0: 0, x1: N, y1: N };
     let r: Rect | null;
     if (region !== undefined) r = region;
@@ -524,8 +524,8 @@ export class RHRC {
     target: GPUCommandEncoder | GPUComputePassEncoder,
     options: { timestampWrites?: GPUComputePassTimestampWrites; onDispatch?: (label: string) => void; filter?: (label: string) => boolean } = {},
   ): void {
-    if (this.#destroyed) throw new Error('rhrc: solver destroyed');
-    if (!this.#ready) throw new Error('rhrc: pipelines are still compiling; create solvers with `await RHRC.create(...)`');
+    if (this.#destroyed) throw new Error('rhrc-ts: solver destroyed');
+    if (!this.#ready) throw new Error('rhrc-ts: pipelines are still compiling; create solvers with `await RHRC.create(...)`');
     const own = 'beginComputePass' in target;
     const pass = own ? target.beginComputePass({ label: `${this.#label} solve`, timestampWrites: options.timestampWrites }) : target;
     const mode = this.#mode;

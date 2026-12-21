@@ -161,7 +161,7 @@ export function prepareOutside(N: number, outside: Outside = {}, ambient: RGB | 
   }
   const suns: PreparedSun[] = (outside.suns ?? []).map((s) => {
     const len = Math.hypot(s.direction[0], s.direction[1]);
-    if (!(len > 0)) throw new RangeError('rhrc: a sun needs a direction');
+    if (!(len > 0)) throw new RangeError('rhrc-ts: a sun needs a direction');
     return { dx: s.direction[0] / len, dy: s.direction[1] / len, irradiance: rgb(s.irradiance), radius: Math.max(0, s.radius ?? 0) };
   });
   const shapes: PreparedShape[] = (outside.shapes ?? []).map((s) =>

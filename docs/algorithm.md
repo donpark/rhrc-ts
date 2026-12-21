@@ -1,6 +1,6 @@
 # Reciprocal HRC: the algorithm as implemented
 
-This note derives what `rhrc` computes and why the GPU passes look the way they do. The method is Orion Reed's
+This note derives what `rhrc-ts` computes and why the GPU passes look the way they do. The method is Orion Reed's
 *reciprocal HRC* (R-HRC) from his [radiance cascades experiments](https://orionreed.github.io/radiance/reciprocal-hrc/).
 It builds on *Holographic Radiance Cascades* (HRC; Freeman, Sannikov & Margel,
 [arXiv:2505.02041](https://arxiv.org/abs/2505.02041)). The code here is an independent implementation written from the

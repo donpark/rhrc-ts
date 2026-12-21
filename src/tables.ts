@@ -15,7 +15,7 @@ export function isPowerOfTwo(n: number): boolean {
 }
 
 export function assertSize(N: number): void {
-  if (!isPowerOfTwo(N) || N < 4) throw new RangeError(`rhrc: size must be a power of two ≥ 4, got ${N}`);
+  if (!isPowerOfTwo(N) || N < 4) throw new RangeError(`rhrc-ts: size must be a power of two ≥ 4, got ${N}`);
 }
 
 /**

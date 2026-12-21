@@ -41,7 +41,7 @@ export class Scene {
   constructor(size: number, data?: Float32Array) {
     assertSize(size);
     this.size = size;
-    if (data && data.length !== 4 * size * size) throw new RangeError(`rhrc: scene data must hold ${4 * size * size} floats`);
+    if (data && data.length !== 4 * size * size) throw new RangeError(`rhrc-ts: scene data must hold ${4 * size * size} floats`);
     this.data = data ?? new Float32Array(4 * size * size);
     this.#markAll();
   }
