@@ -41,7 +41,9 @@
     "test:gpu": "deno run --allow-read test/gpu.deno.ts",
     "bench:gpu": "deno run --allow-read test/bench.deno.ts",
     "dev": "vite",
-    "build:demo": "vite build"
+    "build:demo": "vite build",
+    "prepublishOnly": "npm run typecheck && npm test",
+    "prepack": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" && npm run build"
   },
   "devDependencies": {
     "@webgpu/types": "^0.1.74",
