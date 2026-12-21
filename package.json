@@ -1,0 +1,46 @@
+{
+  "name": "rhrc",
+  "version": "0.1.0",
+  "description": "Reciprocal Holographic Radiance Cascades: noiseless 2D global illumination for WebGPU, with a reference CPU solver.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "radiance cascades",
+    "holographic radiance cascades",
+    "global illumination",
+    "2d lighting",
+    "webgpu",
+    "wgsl"
+  ],
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE",
+    "docs"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:gpu": "deno run --allow-read test/gpu.deno.ts",
+    "bench:gpu": "deno run --allow-read test/bench.deno.ts",
+    "dev": "vite",
+    "build:demo": "vite build"
+  },
+  "devDependencies": {
+    "@webgpu/types": "^0.1.74",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
