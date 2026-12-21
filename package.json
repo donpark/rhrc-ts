@@ -1,5 +1,5 @@
 {
-  "name": "rhrc",
+  "name": "rhrc-ts",
   "version": "0.1.0",
   "description": "Reciprocal Holographic Radiance Cascades: noiseless 2D global illumination for WebGPU, with a reference CPU solver.",
   "license": "MIT",

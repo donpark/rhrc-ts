@@ -17,13 +17,13 @@ Freeman, Sannikov & Margel ([arXiv:2505.02041](https://arxiv.org/abs/2505.02041)
 implementation, written from the math in [docs/algorithm.md](docs/algorithm.md).
 
 ```
-npm install rhrc
+npm install rhrc-ts
 ```
 
 ## Quick start
 
 ```ts
-import { RHRC, Scene, materials, Presenter } from 'rhrc';
+import { RHRC, Scene, materials, Presenter } from 'rhrc-ts';
 
 const adapter = await navigator.gpu.requestAdapter();
 const device = await adapter!.requestDevice({ requiredLimits: RHRC.requiredLimits(512) });
