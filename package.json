@@ -3,6 +3,12 @@
   "version": "0.1.0",
   "description": "Reciprocal Holographic Radiance Cascades: noiseless 2D global illumination for WebGPU, with a reference CPU solver.",
   "license": "MIT",
+  "homepage": "https://donpark.github.io/rhrc/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/donpark/rhrc.git"
+  },
+  "bugs": "https://github.com/donpark/rhrc/issues",
   "type": "module",
   "keywords": [
     "radiance cascades",

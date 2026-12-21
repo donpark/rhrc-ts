@@ -3,6 +3,8 @@
 **Reciprocal Holographic Radiance Cascades** for TypeScript: noiseless 2D global illumination on WebGPU, plus a
 double-precision CPU solver that serves as its reference.
 
+**[Try the playground](https://donpark.github.io/rhrc/)** (needs a browser with WebGPU).
+
 R-HRC computes the light arriving at every pixel of a 2D scene from every emitter. Light passes around walls and
 through absorbing or glowing media, with hard and soft shadows and no noise. Nothing needs to accumulate over frames.
 Light can also come from outside the scene: a sky, suns, and lamps and walls at any distance. Each solve costs the same
